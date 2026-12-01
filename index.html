@@ -693,7 +693,7 @@ function renderPlans(){
     card.innerHTML=tags+'<div class="tiny" style="font-weight:800;letter-spacing:.08em;color:var(--bronze)">'+p.prov.toUpperCase()+'</div>'+
       '<h3>'+p.name+'</h3><div class="speed">'+p.speed+' <span style="font-size:1rem;color:var(--ink2)">Mbps</span></div>'+
       '<div class="price">'+inr(p.cost)+' <span class="per">/ month</span></div><div class="small muted">'+p.label+'</div>'+
-      '<div class="bar"><i style="width:'+Math.min(100,p.speed/10)+'%"/></i></div>'+ 
+      '<div class="bar"><i style="width:'+Math.min(100,p.speed/10)+'%"></i></div>'+
       '<div class="meta">'+p.data+'<br>'+p.perk+'<br>\u20B9'+per+' per Mbps</div>';
     grid.appendChild(card);
   });
@@ -738,3 +738,72 @@ function renderUsage(){
   $('sData').textContent='~'+total.toLocaleString('en-IN')+' GB';
   var sec=Math.round(S.dsize*8000/S.dspeed);
   var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);
+  var t=h>0?('about '+h+' hr'+(h>1?'s':'')+(m?' '+m+' min':'')):('about '+m+' min');
+  $('dTime').textContent=t;
+  $('vSize').textContent=S.dsize+' GB';
+}
+bindRange('uHd','hd',renderUsage);
+bindRange('u4k','u4k',renderUsage);
+bindRange('uCall','ucall',renderUsage);
+bindRange('uGame','ugame',renderUsage);
+bindRange('uDl','udl',renderUsage);
+bindRange('dSize','dsize',renderUsage);
+$('dSpeed').value=String(S.dspeed);$('dSpeed').addEventListener('change',function(){S.dspeed=parseInt($('dSpeed').value,10);save();renderUsage()});
+
+/* ---------- my plan ---------- */
+function fillPlanSelect(){
+  var sel=$('myPlan');sel.innerHTML='';
+  PLANS.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name+' — '+inr(p.cost)+'/mo';sel.appendChild(o)});
+  var o=document.createElement('option');o.value='';o.textContent='A different plan (type the cost below)';sel.appendChild(o);
+}
+function renderMyPlan(){
+  fillPlanSelect();
+  var plan=PLANS.find(function(p){return p.id===S.myPlanId});
+  var hasPlan=!!(S.myCost>0||plan);
+  if(!S.samples&&!S.myCost){$('myPlanName').textContent='No plan saved yet';$('myPlanLine').textContent='Pick your plan and renewal date, then tap Save my plan.';$('myVerdict').textContent='Add your plan to see the saving';$('saveLine').textContent='Once your plan is saved, NetKit compares it with the cheapest plan that fits your home.';$('renewDays').textContent='—';$('renewRing').style.strokeDashoffset=289;$('sRenew').textContent='—';$('sSave').textContent='—';$('sampleTag').style.display='none';$('myPlan').value='';return}
+  $('sampleTag').style.display=S.samples?'':'none';
+  if(plan)$('myPlan').value=plan.id;else $('myPlan').value='';
+  var cost=S.myCost||(plan?plan.cost:0);
+  var name=plan?plan.name:'My plan';
+  $('myPlanName').textContent=name;
+  var days=null;
+  if(S.myRenew){var t=new Date(S.myRenew+'T00:00:00');var now=new Date();now.setHours(0,0,0,0);days=Math.ceil((t-now)/86400000)}
+  var renewTxt=S.myRenew?new Date(S.myRenew+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'no date set';
+  $('myPlanLine').textContent=inr(cost)+' a month · '+inr(cost*12)+' a year · renews '+renewTxt;
+  if(days===null){$('renewDays').textContent='—';$('renewRing').style.strokeDashoffset=289;$('sRenew').textContent='—'}
+  else{
+    $('renewDays').textContent=days<0?0:days;
+    var frac=Math.max(0,Math.min(1,days/30));
+    $('renewRing').style.strokeDashoffset=String(Math.round(289*(1-frac)));
+    $('sRenew').textContent=days<0?'Overdue by '+(-days)+' days':days===0?'Renews today':days+' days';
+  }
+  var tier=tierFor(needMbps());var fit=cheapestFit(tier);
+  if(fit&&cost>fit.cost){
+    var sv=cost-fit.cost;
+    $('myVerdict').textContent='Pricier than the cheapest fit';
+    $('saveLine').textContent=fit.name+' at '+inr(fit.cost)+'/mo would save '+inr(sv)+' a month \u2014 '+inr(sv*12)+' a year.';
+    $('sSave').textContent=inr(sv*12)+' / yr';
+  }else if(fit){
+    $('myVerdict').textContent='Already the cheapest fit';
+    $('saveLine').textContent='Your plan is already the cheapest one that fits your home\u2019s speed. Nice.';
+    $('sSave').textContent='₹0 / yr';
+  }else{$('saveLine').textContent='No cheaper plan found at this speed.';$('sSave').textContent='—'}
+}
+$('myPlan').addEventListener('change',function(){
+  var p=PLANS.find(function(x){return x.id===$('myPlan').value});
+  if(p){S.myPlanId=p.id;S.myCost=p.cost;$('myCost').value=p.cost}
+  else{S.myPlanId=''}
+  save();
+});
+$('myCost').value=S.myCost;$('myRenew').value=S.myRenew||'';
+$('savePlan').addEventListener('click',function(){
+  S.myCost=Math.max(0,parseInt($('myCost').value,10)||0);
+  S.myRenew=$('myRenew').value||'';
+  S.samples=false;save();renderMyPlan();toast('Plan saved on this device');
+});
+$('removeSamples').addEventListener('click',function(){
+  S.samples=false;S.myPlanId='';S.myCost=0;S.myRenew='';$('myCost').value='';$('myRenew').value='';save();renderMyPlan();toast('Sample plan removed — add your real one');
+});
+
+/* ---------- outage ---------- */
+function renderOutage(){
