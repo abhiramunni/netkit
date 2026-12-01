@@ -601,3 +601,27 @@ var ROOMS={
  living:{title:'The router\u2019s home turf',tip:'Keep the router here \u2014 central, chest-high, out in the open, away from the TV\u2019s metal back and the fish tank. This is the one room where you should get the full speed you pay for.',bars:4,sig:'Full speed \u2014 100% of your plan',fix:'If even this room is slow, the problem is the line or the plan \u2014 run the outage check below.'},
  bedroom:{title:'One wall away',tip:'One wall away from the router. On 5 GHz you will see roughly 70\u201380% of your plan speed; if video stutters here, switch that device to the 2.4 GHz network \u2014 slower on paper, steadier through walls.',bars:3,sig:'Good \u2014 about 70\u201380% of your plan',fix:'A mesh node in the hallway fixes this room properly; an extender usually just moves the problem.'},
  study:{title:'Where the calls happen',tip:'Video calls live here, so this room cares about upload, not download. A cable from the router to the laptop beats any Wi-Fi fix \u2014 if you can run one, do it before buying anything.',bars:3,sig:'Good for calls \u2014 plug in a cable if you can',fix:'If calls freeze, test your upload speed \u2014 fibre is usually equal up and down, but an old plan may not be.'},
+ kitchen:{title:'The hardest room in the house',tip:'The hardest room in the house. A running microwave and a big metal fridge both eat Wi-Fi. Nobody works from the kitchen for long, so don\u2019t chase this one \u2014 just know why the video buffers while the chai boils.',bars:1,sig:'Weak \u2014 the microwave wins here',fix:'Move the router out of the kitchen entirely; it is the worst room in the house for it.'}
+};
+var OUTAGE=[
+ {t:'Restart the router properly',d:'Switch it off at the plug, wait a full 30 seconds, switch it back on, and give it 2 minutes. Most \u201coutages\u201d end here.'},
+ {t:'Look at the lights',d:'A red LOS or Internet light means the fibre line itself is down \u2014 nothing in your home will fix it. Green and blinking means the line is fine and the problem is inside.'},
+ {t:'Check one cable',d:'The thin fibre cable into the router snaps easily and hates tight bends. Make sure it is clicked in and not kinked behind the shelf.'},
+ {t:'Try another device',d:'If your phone works on Wi-Fi but the laptop doesn\u2019t, the laptop is the problem \u2014 forget the network and join it again. If nothing works, it is the connection.'},
+ {t:'Check the provider\u2019s app',d:'Open the ISP app before calling \u2014 most list live outages by area. If there is an outage, wait it out; a complaint won\u2019t speed it up.'}
+];
+var GUIDES=[
+ {q:'What does Mbps actually mean?',a:'Mbps is megabits per second \u2014 how much data arrives each second. Divide by 8 to get megabytes: 100 Mbps is about 12.5 MB a second. A 1 GB file takes about 80 seconds at full speed, and a 50 GB game about an hour.'},
+ {q:'2.4 GHz or 5 GHz \u2014 which network do I join?',a:'Your router broadcasts two networks. 5 GHz is faster but fades through walls; use it in the same room as the router. 2.4 GHz is slower but reaches the bedroom and the balcony. If a device keeps dropping, move it to 2.4 GHz.'},
+ {q:'Why does my video call freeze when someone else streams?',a:'Video calls need upload speed, and they need it steady. If your plan is old or on copper, upload may be a tenth of download. Fibre is usually equal both ways \u2014 that is one of the real reasons to switch.'},
+ {q:'What is FUP, and what does \u201cunlimited\u201d really mean?',a:'Most unlimited plans include a fair-use limit of 3,300 GB a month, after which speed drops sharply. An average home uses 500\u2013600 GB, so it rarely matters \u2014 unless someone downloads games all day, every day.'},
+ {q:'Mesh, extender, or a longer cable?',a:'A cable is always best \u2014 full speed, zero fuss. Mesh (two or three units that talk to each other) is the proper fix for a big home. A cheap extender usually halves your speed and just moves the dead zone a few feet.'},
+ {q:'When is it worth paying for 1 Gbps?',a:'Almost never for a family. You need it only if four or more people stream in 4K while someone downloads huge files for work. For most homes the jump from 100 to 300 Mbps is invisible \u2014 save the \u20B93,000 a month.'}
+];
+var COACH=[
+ {k:'STEP 1 OF 3',t:'First, find your speed',x:'Move the sliders to match your house \u2014 people, 4K streams, video calls, gamers. NetKit adds up what everything needs at the same moment, then tells you which plan tier to buy.'},
+ {k:'STEP 2 OF 3',t:'Then, find the cheapest plan that fits',x:'The plan finder lists twelve real Indian fibre plans with honest prices. Filter by budget and speed \u2014 the \u201cBest for you\u201d badge is the cheapest plan at or above the speed your home needs.'},
+ {k:'STEP 3 OF 3',t:'Finally, keep it healthy',x:'Tap a room on the home map to see how far your Wi-Fi reaches, save your plan to count down to renewal, and use the outage checklist before you ever call a helpline.'}
+];
+function defState(){return {people:2,k4:1,calls:2,gamers:0,dl:0,hd:3,u4k:1,ucall:1,ugame:0.5,udl:30,dsize:50,dspeed:100,budget:99999,fspeed:0,prov:'All',myPlanId:'jio100',myCost:825,myRenew:'2026-12-15',samples:true,outage:[false,false,false,false,false],room:'living',seen:false}}
+var S=defState();
