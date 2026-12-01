@@ -218,3 +218,62 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
       <div style="margin-left:auto;text-align:right">
         <div style="font-weight:800;font-size:1.25rem" id="vPrice">₹499 / month</div>
         <div class="small muted">cheapest plan that fits — <span id="vPlan">Excitel 100 Mbps</span></div>
+        <a href="#plans" class="btn amber small" style="margin-top:8px;text-decoration:none">See all plans</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="statgrid">
+    <div class="stat"><b id="sNeed">55 Mbps</b><span>speed your home needs</span></div>
+    <div class="stat"><b id="sSave">₹3,912 / yr</b><span>you could save by switching</span></div>
+    <div class="stat"><b id="sData">~557 GB</b><span>data you use a month</span></div>
+    <div class="stat"><b id="sRenew">14 days</b><span>until your plan renews</span></div>
+  </div>
+
+  <!-- SPEED FINDER -->
+  <section id="finder">
+    <div class="secnum">01 · Speed finder</div>
+    <h2>How fast does your home need to be?</h2>
+    <p class="lede">Move the sliders to match your house. NetKit adds up what everything needs at the same time — because the evening is when everyone is online at once.</p>
+    <div class="grid2">
+      <div class="card pad">
+        <div class="slider-row">
+          <div class="top"><label for="inPeople" style="margin:0">People at home</label><span class="val" id="vPeople">2 people</span></div>
+          <input type="range" id="inPeople" min="1" max="8" step="1" value="2" aria-label="People at home">
+          <div class="hint">Browsing, scrolling and messages — about 5 Mbps each when everyone is on.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="in4k" style="margin:0">4K streams at once</label><span class="val" id="v4k">1 stream</span></div>
+          <input type="range" id="in4k" min="0" max="4" step="1" value="1" aria-label="4K streams at once">
+          <div class="hint">One 4K TV needs a steady 25 Mbps. HD needs about 5 Mbps.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="inCalls" style="margin:0">Video calls at once</label><span class="val" id="vCalls">2 calls</span></div>
+          <input type="range" id="inCalls" min="0" max="4" step="1" value="2" aria-label="Video calls at once">
+          <div class="hint">A clear video call needs about 5 Mbps each way. Upload speed matters here.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="inGame" style="margin:0">Online gamers at once</label><span class="val" id="vGame">0 gamers</span></div>
+          <input type="range" id="inGame" min="0" max="4" step="1" value="0" aria-label="Online gamers at once">
+          <div class="hint">Gaming itself is light, about 15 Mbps each — but it hates lag, so it needs a stable line.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label style="margin:0">Big downloads &amp; updates</label><span class="val" id="vDl">Off</span></div>
+          <div class="toggle" id="dlToggle" role="group" aria-label="Big downloads">
+            <button type="button" data-dl="0" class="on">Off</button>
+            <button type="button" data-dl="1">On — games &amp; backups</button>
+          </div>
+          <div class="hint">A 50 GB game or a phone backup wants 20 Mbps spare, or it will eat the evening.</div>
+        </div>
+      </div>
+      <div>
+        <div class="result-band">
+          <div class="tiny" style="font-weight:800;letter-spacing:.1em">YOUR HOME NEEDS</div>
+          <div class="num"><span id="rNeed">55</span> Mbps</div>
+          <p id="rWords" style="margin-top:4px">Two people, one 4K stream and two video calls running together need about 55 Mbps at the same moment.</p>
+          <p style="margin-top:10px"><b>Buy this tier:</b> <span id="rTier" style="font-weight:800;color:var(--terra)">100 Mbps</span> — the next step up, so a second stream or a download never freezes the call.</p>
+          <p class="small muted" style="margin-top:8px">Rule of thumb: 30 Mbps is fine for one or two light users. A family that streams and works from home wants 100 Mbps. Only go above 200 Mbps if four or more people stream in 4K or download huge files daily.</p>
+        </div>
+        <div class="card pad" style="margin-top:14px">
