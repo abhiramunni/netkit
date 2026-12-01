@@ -683,3 +683,58 @@ function renderPlans(){
   var bv=bestValue(list.slice());
   $('planCount').textContent=list.length+' plan'+(list.length===1?'':'s')+(list.length===PLANS.length?'':' matching your filters');
   var grid=$('planGrid');grid.innerHTML='';
+  if(!list.length){var d=document.createElement('div');d.className='card pad';d.style.gridColumn='1/-1';d.innerHTML='<b>No plan matches those filters.</b><p class="small muted" style="margin-top:4px">Try a bigger budget or a lower minimum speed.</p>';grid.appendChild(d);return}
+  list.forEach(function(p){
+    var card=document.createElement('div');card.className='card plan'+(fit&&p.id===fit.id?' best':'');
+    var per=(p.cost/p.speed).toFixed(2);
+    var tags='';
+    if(fit&&p.id===fit.id)tags+='<span class="pill gold tag">Best for you</span>';
+    else if(bv&&p.id===bv.id)tags+='<span class="pill green tag">Best value</span>';
+    card.innerHTML=tags+'<div class="tiny" style="font-weight:800;letter-spacing:.08em;color:var(--bronze)">'+p.prov.toUpperCase()+'</div>'+
+      '<h3>'+p.name+'</h3><div class="speed">'+p.speed+' <span style="font-size:1rem;color:var(--ink2)">Mbps</span></div>'+
+      '<div class="price">'+inr(p.cost)+' <span class="per">/ month</span></div><div class="small muted">'+p.label+'</div>'+
+      '<div class="bar"><i style="width:'+Math.min(100,p.speed/10)+'%"/></i></div>'+ 
+      '<div class="meta">'+p.data+'<br>'+p.perk+'<br>\u20B9'+per+' per Mbps</div>';
+    grid.appendChild(card);
+  });
+}
+$('fBudget').value=String(S.budget);$('fBudget').addEventListener('change',function(){S.budget=parseInt($('fBudget').value,10);save();renderPlans()});
+$('fSpeed').value=String(S.fspeed);$('fSpeed').addEventListener('change',function(){S.fspeed=parseInt($('fSpeed').value,10);save();renderPlans()});
+
+/* ---------- home map ---------- */
+function renderRoom(){
+  var r=ROOMS[S.room]||ROOMS.living;
+  var label={living:'LIVING ROOM',bedroom:'BEDROOM',study:'STUDY CORNER',kitchen:'KITCHEN'}[S.room];
+  $('roomCard').querySelector('.tiny').textContent=label;
+  $('roomCard').querySelector('h3').textContent=r.title;
+  $('roomTip').textContent=r.tip;
+  $('roomSig').textContent=r.sig;
+  $('roomFix').textContent=r.fix;
+  var bars=$('roomBars').querySelectorAll('i');
+  bars.forEach(function(b,i){b.classList.toggle('off',i>=r.bars)});
+  document.querySelectorAll('.floorplan .room').forEach(function(g){g.classList.toggle('sel',g.getAttribute('data-room')===S.room)});
+}
+document.querySelectorAll('.floorplan .room').forEach(function(g){
+  function pick(){S.room=g.getAttribute('data-room');save();renderRoom()}
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+$('roomBest').addEventListener('click',function(){$('roomModal').classList.add('open')});
+$('roomModalClose').addEventListener('click',function(){$('roomModal').classList.remove('open')});
+$('roomModal').addEventListener('click',function(e){if(e.target===$('roomModal'))$('roomModal').classList.remove('open')});
+
+/* ---------- usage + download time ---------- */
+function renderUsage(){
+  var hd=S.hd*3*30,u4=S.u4k*7*30,uc=S.ucall*1.5*30,ug=S.ugame*0.1*30,total=Math.round(hd+u4+uc+ug+S.udl);
+  $('vHd').textContent=(S.hd%1?S.hd.toFixed(1):S.hd)+' hrs · '+Math.round(hd)+' GB';
+  $('vU4k').textContent=(S.u4k%1?S.u4k.toFixed(1):S.u4k)+' hr · '+Math.round(u4)+' GB';
+  $('vUCall').textContent=(S.ucall%1?S.ucall.toFixed(1):S.ucall)+' hr · '+Math.round(uc)+' GB';
+  $('vUGame').textContent=(S.ugame%1?S.ugame.toFixed(1):S.ugame)+' hrs · '+Math.round(ug)+' GB';
+  $('vUDl').textContent=S.udl+' GB';
+  $('uTotal').textContent=total.toLocaleString('en-IN');
+  var pct=Math.min(100,Math.round(total/3300*100));
+  $('uBar').style.width=Math.max(2,pct)+'%';
+  $('uWords').textContent='That\u2019s about '+pct+'% of a 3,300 GB fair-use limit. '+(pct<50?'Your plan\u2019s \u201cunlimited\u201d is not the bottleneck \u2014 speed is.':pct<90?'Comfortably inside the limit, but a heavy download month could get close.':'You are near the fair-use limit \u2014 check whether your plan slows down after 3,300 GB.');
+  $('sData').textContent='~'+total.toLocaleString('en-IN')+' GB';
+  var sec=Math.round(S.dsize*8000/S.dspeed);
+  var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);
