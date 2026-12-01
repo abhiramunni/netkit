@@ -399,3 +399,71 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
         <div class="slider-row">
           <div class="top"><label for="uGame" style="margin:0">Online gaming, hours / day</label><span class="val" id="vUGame">0.5 hrs · 2 GB</span></div>
           <input type="range" id="uGame" min="0" max="6" step="0.5" value="0.5" aria-label="Online gaming hours per day">
+          <div class="hint">Playing uses almost nothing — about 0.1 GB an hour. Downloading the game is the hungry part.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="uDl" style="margin:0">Big downloads a month</label><span class="val" id="vUDl">30 GB</span></div>
+          <input type="range" id="uDl" min="0" max="200" step="10" value="30" aria-label="Big downloads per month in GB">
+          <div class="hint">Games, updates, backups and movies you keep.</div>
+        </div>
+      </div>
+      <div>
+        <div class="result-band">
+          <div class="tiny" style="font-weight:800;letter-spacing:.1em">YOUR MONTH</div>
+          <div class="num"><span id="uTotal">557</span> GB</div>
+          <p id="uWords">That's about 17% of a 3,300 GB fair-use limit. Your plan's "unlimited" is not the bottleneck — speed is.</p>
+          <div style="height:10px;background:#e9dcc2;border-radius:99px;overflow:hidden;margin-top:12px"><i id="uBar" style="display:block;height:100%;width:17%;background:linear-gradient(90deg,#d4a017,#c05b2e)"></i></div>
+          <p class="tiny muted" style="margin-top:6px">Share of the 3,300 GB fair-use limit on most unlimited plans.</p>
+        </div>
+        <div class="card pad" style="margin-top:14px">
+          <h3 style="font-size:1.1rem">How long will that download take?</h3>
+          <div style="margin-top:12px">
+            <div class="top" style="display:flex;justify-content:space-between"><label for="dSize" style="margin:0">File size</label><span class="val" id="vSize" style="font-weight:800;color:var(--terra)">50 GB</span></div>
+            <input type="range" id="dSize" min="1" max="100" step="1" value="50" aria-label="File size in GB">
+          </div>
+          <div style="margin-top:12px">
+            <label for="dSpeed">Your speed</label>
+            <select id="dSpeed">
+              <option value="30">30 Mbps</option><option value="50">50 Mbps</option>
+              <option value="100" selected>100 Mbps</option><option value="200">200 Mbps</option>
+              <option value="300">300 Mbps</option><option value="500">500 Mbps</option>
+              <option value="1000">1 Gbps</option>
+            </select>
+          </div>
+          <p style="margin-top:12px;font-size:1.05rem"><b id="dTime">about 1 hr 7 min</b> <span class="muted small" id="dNote">at full speed — real life is usually 10–20% slower.</span></p>
+          <p class="small muted">Maths: a 50 GB file is 400,000 megabits. At 100 Mbps that is 4,000 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PLAN -->
+  <section id="myplan">
+    <div class="secnum">05 · My plan</div>
+    <h2>Your plan, your renewal, your saving</h2>
+    <p class="lede">Tell NetKit what you pay today. It counts down to renewal and shows what switching to the cheapest plan that fits would save in a year.</p>
+    <div class="grid2">
+      <div class="card pad">
+        <div style="display:grid;gap:14px">
+          <div>
+            <label for="myPlan">My plan <span class="pill grey" id="sampleTag">sample</span></label>
+            <select id="myPlan"></select>
+          </div>
+          <div class="grid2">
+            <div>
+              <label for="myCost">What I pay / month (₹)</label>
+              <input type="number" id="myCost" min="0" step="1" value="825">
+            </div>
+            <div>
+              <label for="myRenew">Renews on</label>
+              <input type="date" id="myRenew" value="2026-12-15">
+            </div>
+          </div>
+          <p class="small muted">The sample is a JioFiber 100 Mbps plan at ₹699 + GST (₹825 a month), renewing 15 Dec 2026. Change it to your real plan — it saves on this device only.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn small" id="savePlan" type="button">Save my plan</button>
+            <button class="btn small ghost" id="removeSamples" type="button">Remove samples</button>
+          </div>
+        </div>
+      </div>
+      <div class="card pad">
