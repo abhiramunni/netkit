@@ -807,3 +807,72 @@ $('removeSamples').addEventListener('click',function(){
 
 /* ---------- outage ---------- */
 function renderOutage(){
+  var box=$('outageSteps');box.innerHTML='';
+  OUTAGE.forEach(function(s,i){
+    var d=document.createElement('div');d.className='step'+(S.outage[i]?' done':'');
+    d.innerHTML='<input type="checkbox" '+(S.outage[i]?'checked':'')+' aria-label="'+s.t+'"><div><h4>'+(i+1)+'. '+s.t+'</h4><p>'+s.d+'</p></div>';
+    d.querySelector('input').addEventListener('change',function(e){S.outage[i]=e.target.checked;save();renderOutage()});
+    box.appendChild(d);
+  });
+  var done=S.outage.filter(Boolean).length;
+  $('outageProg').textContent=done+' of 5 checked'+(done===5?' — if it is still down, it is your provider\u2019s outage.':'');
+}
+
+/* ---------- guides ---------- */
+function renderGuides(){
+  var box=$('guideList');box.innerHTML='';
+  GUIDES.forEach(function(g){
+    var d=document.createElement('details');
+    d.innerHTML='<summary>'+g.q+'<span aria-hidden="true">+</span></summary><p>'+g.a+'</p>';
+    box.appendChild(d);
+  });
+}
+
+/* ---------- settings ---------- */
+$('copySummary').addEventListener('click',function(){
+  var tier=tierFor(needMbps());var fit=cheapestFit(tier);
+  var plan=PLANS.find(function(p){return p.id===S.myPlanId});
+  var lines=['NETKIT — MY HOME INTERNET','',
+    'Speed my home needs: '+needMbps()+' Mbps (buy the '+tier+' Mbps tier)',
+    'Cheapest plan that fits: '+(fit?fit.name+' — '+inr(fit.cost)+'/mo':'—'),
+    'Data I use a month: ~'+$('uTotal').textContent+' GB',
+    'My plan: '+(plan?plan.name:'not set')+' — '+inr(S.myCost||0)+'/mo, renews '+(S.myRenew||'not set'),
+    'Switch & save: '+$('saveLine').textContent,'',
+    'Prices indicative, checked 30 Nov 2026.'];
+  var txt=lines.join('\n');
+  function done(){toast('Summary copied')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Copy failed — select the text manually')}ta.remove()}
+});
+var resetArmed=false;
+$('resetAll').addEventListener('click',function(){
+  if(!resetArmed){resetArmed=true;$('resetAll').textContent='Tap again to erase everything';setTimeout(function(){resetArmed=false;$('resetAll').textContent='Erase everything (two taps)'},4000);return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=defState();S.seen=true;save();location.reload();
+});
+
+/* ---------- coach + intro ---------- */
+var coachStep=0;
+function showCoach(i){
+  coachStep=i;var c=COACH[i];
+  $('coachKicker').textContent=c.k;$('coachTitle').textContent=c.t;$('coachText').textContent=c.x;
+  $('coachNext').textContent=i===2?'Done':'Next';
+  document.querySelectorAll('#coach .dots i').forEach(function(d,j){d.classList.toggle('on',j<=i)});
+  $('coach').classList.add('open');
+}
+$('tourBtn').addEventListener('click',function(){showCoach(0)});
+$('coachNext').addEventListener('click',function(){if(coachStep>=2){$('coach').classList.remove('open')}else showCoach(coachStep+1)});
+$('coachSkip').addEventListener('click',function(){$('coach').classList.remove('open')});
+$('coach').addEventListener('click',function(e){if(e.target===$('coach'))$('coach').classList.remove('open')});
+function hideIntro(){$('intro').classList.add('hide');setTimeout(function(){$('intro').style.display='none'},650)}
+$('introSkip').addEventListener('click',hideIntro);
+$('intro').addEventListener('click',function(e){if(e.target===$('intro'))hideIntro()});
+if(S.seen){setTimeout(hideIntro,900)}else{setTimeout(hideIntro,3800);S.seen=true;save();setTimeout(function(){if(!localStorage.getItem(KEY+'-toured')){showCoach(0);try{localStorage.setItem(KEY+'-toured','1')}catch(e){}}},4200)}
+
+/* ---------- boot ---------- */
+renderProvChips();renderFinder();renderRoom();renderUsage();renderOutage();renderGuides();
+if(window.__netkitTest){window.__netkitTest({S:S,PLANS:PLANS,needMbps:needMbps,tierFor:tierFor,cheapestFit:cheapestFit})}
+})();
+</script>
+</body>
+</html>
