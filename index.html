@@ -345,3 +345,57 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
           </g>
           <g class="room" data-room="study" tabindex="0" role="button" aria-label="Study corner">
             <rect x="18" y="208" width="250" height="134" rx="8" fill="#efe3cf" stroke="#d8c9ae" stroke-width="2"/>
+            <text x="30" y="238" font-size="16">Study corner</text>
+            <text x="30" y="262" font-size="12" fill="#8a7461">Video calls live here</text>
+            <rect x="60" y="286" width="90" height="34" rx="6" fill="#d8c9ae"/>
+          </g>
+          <g class="room" data-room="kitchen" tabindex="0" role="button" aria-label="Kitchen">
+            <rect x="278" y="208" width="224" height="134" rx="8" fill="#efe3cf" stroke="#d8c9ae" stroke-width="2"/>
+            <text x="290" y="238" font-size="16">Kitchen</text>
+            <text x="290" y="262" font-size="12" fill="#8a7461">Microwave + metal</text>
+            <rect x="400" y="286" width="80" height="34" rx="6" fill="#d8c9ae"/>
+          </g>
+          <path d="M268 18 V198 M18 198 H502" stroke="#d8c9ae" stroke-width="2" fill="none"/>
+          <text x="18" y="352" font-size="11" fill="#8a7461">Not to scale — a typical 2-bedroom flat. R marks the router.</text>
+        </svg>
+        <p class="small muted" style="margin-top:10px">The router is the red dot. Signal drops roughly a quarter every wall it crosses on 5 GHz — 2.4 GHz reaches further, 5 GHz is faster up close.</p>
+      </div>
+      <div class="card pad" id="roomCard">
+        <div class="tiny" style="font-weight:800;letter-spacing:.1em;color:var(--bronze)">LIVING ROOM</div>
+        <h3 style="font-size:1.35rem;margin:6px 0">The router's home turf</h3>
+        <p style="color:var(--ink2)" id="roomTip">Keep the router here — central, chest-high, out in the open, away from the TV's metal back and the fish tank. This is the one room where you should get the full speed you pay for.</p>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:10px">
+          <span class="sigbars" id="roomBars"><i></i><i></i><i></i><i></i></span>
+          <b id="roomSig">Full speed — 100% of your plan</b>
+        </div>
+        <p class="small muted" style="margin-top:10px" id="roomFix">If even this room is slow, the problem is the line or the plan — run the outage check below.</p>
+        <div style="margin-top:16px"><button class="btn small" id="roomBest" type="button">Where should my router live?</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USAGE + DOWNLOAD TIME -->
+  <section id="usage">
+    <div class="secnum">04 · Data &amp; downloads</div>
+    <h2>How much data do you actually use?</h2>
+    <p class="lede">Most "unlimited" fibre plans slow down after 3,300 GB a month. Almost no home gets near that — here's the proof.</p>
+    <div class="grid2">
+      <div class="card pad">
+        <div class="slider-row">
+          <div class="top"><label for="uHd" style="margin:0">HD video, hours / day</label><span class="val" id="vHd">3 hrs · 270 GB</span></div>
+          <input type="range" id="uHd" min="0" max="8" step="0.5" value="3" aria-label="HD video hours per day">
+          <div class="hint">HD uses about 3 GB an hour.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="u4k" style="margin:0">4K video, hours / day</label><span class="val" id="vU4k">1 hr · 210 GB</span></div>
+          <input type="range" id="u4k" min="0" max="6" step="0.5" value="1" aria-label="4K video hours per day">
+          <div class="hint">4K uses about 7 GB an hour — more than double HD.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="uCall" style="margin:0">Video calls, hours / day</label><span class="val" id="vUCall">1 hr · 45 GB</span></div>
+          <input type="range" id="uCall" min="0" max="6" step="0.5" value="1" aria-label="Video call hours per day">
+          <div class="hint">A video call uses about 1.5 GB an hour.</div>
+        </div>
+        <div class="slider-row">
+          <div class="top"><label for="uGame" style="margin:0">Online gaming, hours / day</label><span class="val" id="vUGame">0.5 hrs · 2 GB</span></div>
+          <input type="range" id="uGame" min="0" max="6" step="0.5" value="0.5" aria-label="Online gaming hours per day">
