@@ -625,3 +625,61 @@ var COACH=[
 ];
 function defState(){return {people:2,k4:1,calls:2,gamers:0,dl:0,hd:3,u4k:1,ucall:1,ugame:0.5,udl:30,dsize:50,dspeed:100,budget:99999,fspeed:0,prov:'All',myPlanId:'jio100',myCost:825,myRenew:'2026-12-15',samples:true,outage:[false,false,false,false,false],room:'living',seen:false}}
 var S=defState();
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p){if(k in S)S[k]=p[k];}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function inr(n){return '\u20B9'+Math.round(n).toLocaleString('en-IN')}
+function plural(n,one,many){return n+' '+(n===1?one:many)}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2600)}
+function needMbps(){return 10+S.people*5+S.k4*25+S.calls*5+S.gamers*15+(S.dl?20:0)}
+function tierFor(need){for(var i=0;i<TIERS.length;i++){if(TIERS[i]>=need)return TIERS[i]}return 1000}
+function cheapestFit(speed){var best=null;PLANS.forEach(function(p){if(p.speed>=speed&&(!best||p.cost<best.cost))best=p});return best}
+function bestValue(list){var best=null;list.forEach(function(p){var v=p.cost/p.speed;if(!best||v<best._v){best=p;best._v=v}});return best}
+
+/* ---------- speed finder ---------- */
+function renderFinder(){
+  var need=needMbps(),tier=tierFor(need);
+  $('vPeople').textContent=plural(S.people,'person','people');
+  $('v4k').textContent=S.k4===0?'None':plural(S.k4,'stream','streams');
+  $('vCalls').textContent=S.calls===0?'None':plural(S.calls,'call','calls');
+  $('vGame').textContent=S.gamers===0?'None':plural(S.gamers,'gamer','gamers');
+  $('vDl').textContent=S.dl?'On': 'Off';
+  $('rNeed').textContent=need;
+  var bits=[];
+  if(S.people)bits.push(plural(S.people,'person','people'));
+  if(S.k4)bits.push(plural(S.k4,'4K stream','4K streams'));
+  if(S.calls)bits.push(plural(S.calls,'video call','video calls'));
+  if(S.gamers)bits.push(plural(S.gamers,'gamer','gamers'));
+  if(S.dl)bits.push('big downloads');
+  $('rWords').textContent=(bits.length?bits.join(', ').replace(/, ([^,]*)$/,' and $1'):'Nobody home')+' running together need'+(bits.length>1?'':'s')+' about '+need+' Mbps at the same moment.';
+  $('rTier').textContent=tier+' Mbps';
+  $('sNeed').textContent=need+' Mbps';
+  $('vSpeed').textContent=tier;
+  $('vLine').textContent='For '+S.people+' '+(S.people===1?'person':'people')+', '+S.k4+' 4K stream'+(S.k4===1?'':'s')+' and '+S.calls+' video call'+(S.calls===1?'':'s')+' at once.';
+  var fit=cheapestFit(tier);
+  if(fit){$('vPrice').textContent=inr(fit.cost)+' / month';$('vPlan').textContent=fit.name;}
+  renderMyPlan();renderPlans();
+}
+function bindRange(id,key,fn){var el=$(id);el.value=S[key];el.addEventListener('input',function(){S[key]=parseFloat(el.value);save();fn();})}
+bindRange('inPeople','people',renderFinder);
+bindRange('in4k','k4',renderFinder);
+bindRange('inCalls','calls',renderFinder);
+bindRange('inGame','gamers',renderFinder);
+$('dlToggle').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.dl=parseInt(b.getAttribute('data-dl'),10);save();var bs=$('dlToggle').querySelectorAll('button');bs.forEach(function(x){x.classList.toggle('on',x===b)});renderFinder()});
+
+/* ---------- plans ---------- */
+function renderProvChips(){
+  var provs=['All'];PLANS.forEach(function(p){if(provs.indexOf(p.prov)<0)provs.push(p.prov)});
+  $('provChips').innerHTML='';
+  provs.forEach(function(p){
+    var c=document.createElement('button');c.type='button';c.className='chip'+(S.prov===p?' on':'');c.textContent=p;
+    c.addEventListener('click',function(){S.prov=p;save();renderProvChips();renderPlans()});
+    $('provChips').appendChild(c);
+  });
+}
+function renderPlans(){
+  var tier=tierFor(needMbps());
+  var fit=cheapestFit(tier);
+  var list=PLANS.filter(function(p){return p.cost<=S.budget&&p.speed>=S.fspeed&&(S.prov==='All'||p.prov===S.prov)});
+  var bv=bestValue(list.slice());
+  $('planCount').textContent=list.length+' plan'+(list.length===1?'':'s')+(list.length===PLANS.length?'':' matching your filters');
+  var grid=$('planGrid');grid.innerHTML='';
