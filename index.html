@@ -467,3 +467,58 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
         </div>
       </div>
       <div class="card pad">
+        <div class="ringwrap">
+          <svg class="ring" width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+            <circle class="track" cx="55" cy="55" r="46" fill="none" stroke-width="10"/>
+            <circle class="val" id="renewRing" cx="55" cy="55" r="46" fill="none" stroke-width="10" stroke-dasharray="289" stroke-dashoffset="150"/>
+            <text x="55" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="#2b1d12" id="renewDays">14</text>
+            <text x="55" y="70" text-anchor="middle" font-size="11" fill="#8a7461">days left</text>
+          </svg>
+          <div>
+            <h3 style="font-size:1.2rem" id="myPlanName">JioFiber 100 Mbps</h3>
+            <p class="small" style="color:var(--ink2)" id="myPlanLine">₹825 a month · ₹9,900 a year · renews 15 Dec 2026</p>
+            <p style="margin-top:8px"><span class="pill gold" id="myVerdict">Pricier than the cheapest fit</span></p>
+          </div>
+        </div>
+        <div style="border-top:1px dashed var(--line);margin-top:16px;padding-top:14px">
+          <p style="font-size:1.02rem"><b>Switch &amp; save:</b> <span id="saveLine">Excitel 100 Mbps at ₹499/mo would save ₹326 a month — ₹3,912 a year.</span></p>
+          <p class="small muted" style="margin-top:6px">Same 100 Mbps, same unlimited data. Before switching, check the new provider actually serves your building and ask about installation charges.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTAGE -->
+  <section id="outage">
+    <div class="secnum">06 · Outage help</div>
+    <h2>The internet is down. Don't panic — check in order.</h2>
+    <p class="lede">Nine times out of ten it is the router, a loose cable, or the provider. Work down this list before you call anyone.</p>
+    <div class="grid2">
+      <div class="card pad">
+        <div class="steps" id="outageSteps"></div>
+        <p class="small muted" style="margin-top:12px"><span id="outageProg">0 of 5 checked</span> · If all five pass and it is still down, it is almost certainly an outage on your provider's side.</p>
+      </div>
+      <div>
+        <img src="netkit-flatlay.webp" alt="Router, ethernet cable, laptop, notebook and coffee on a wooden desk" style="border-radius:var(--r);width:100%;height:210px;object-fit:cover;animation:kb 26s ease-in-out infinite alternate" onerror="this.style.display='none'">
+        <div class="card pad" style="margin-top:14px">
+          <h3 style="font-size:1.1rem">Helplines worth saving</h3>
+          <table style="margin-top:8px">
+            <tr><th>Provider</th><th>Number</th><th>When to call</th></tr>
+            <tr><td><b>JioFiber</b></td><td><a href="tel:18008969999">1800-896-9999</a></td><td>Line dead, ONT light red</td></tr>
+            <tr><td><b>Airtel Xstream</b></td><td><a href="tel:121">121</a></td><td>From an Airtel number</td></tr>
+            <tr><td><b>BSNL Bharat Fibre</b></td><td><a href="tel:18003451500">1800-345-1500</a></td><td>Landline / fibre faults</td></tr>
+            <tr><td><b>ACT Fibernet</b></td><td><a href="tel:08042840000">080-4284-0000</a></td><td>Bengaluru &amp; other cities</td></tr>
+          </table>
+          <p class="small muted" style="margin-top:10px">For Excitel, Tata Play Fiber and smaller ISPs, the provider's app has the fastest outage status — numbers vary by circle. Never share an OTP with anyone who calls claiming to be your ISP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="guides">
+    <div class="secnum">07 · Guides</div>
+    <h2>Six things worth knowing before you pay</h2>
+    <p class="lede">Plain words, no jargon. Tap any guide to read it.</p>
+    <div id="guideList"></div>
+    <div class="grid3" style="margin-top:18px">
