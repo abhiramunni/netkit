@@ -277,3 +277,71 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
           <p class="small muted" style="margin-top:8px">Rule of thumb: 30 Mbps is fine for one or two light users. A family that streams and works from home wants 100 Mbps. Only go above 200 Mbps if four or more people stream in 4K or download huge files daily.</p>
         </div>
         <div class="card pad" style="margin-top:14px">
+          <h3 style="font-size:1.1rem">What the numbers mean, in plain words</h3>
+          <p class="small" style="color:var(--ink2);margin-top:6px">Mbps is how much data arrives every second. 100 Mbps sounds like 100, but files are measured in megabytes — divide by 8. So 100 Mbps downloads at about 12.5 MB a second, and a 1 GB file takes about a minute and twenty seconds. Upload speed is usually the same on fibre, which is why video calls stay clear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans">
+    <div class="secnum">02 · Plan finder</div>
+    <h2>Twelve fibre plans, priced honestly</h2>
+    <p class="lede">Indicative prices for India, checked 30 Nov 2026 from the providers' own sites and plan trackers. GST is 18% — plans marked "+ GST" cost more than the headline number. Always confirm on the provider's site before paying.</p>
+    <div class="card pad">
+      <div class="grid3" style="gap:14px">
+        <div>
+          <label for="fBudget">Max budget / month</label>
+          <select id="fBudget">
+            <option value="99999">Any budget</option>
+            <option value="500">Up to ₹500</option>
+            <option value="800">Up to ₹800</option>
+            <option value="1000">Up to ₹1,000</option>
+            <option value="1500">Up to ₹1,500</option>
+            <option value="2000">Up to ₹2,000</option>
+          </select>
+        </div>
+        <div>
+          <label for="fSpeed">Minimum speed</label>
+          <select id="fSpeed">
+            <option value="0" selected>Any speed</option>
+            <option value="50">50 Mbps or more</option>
+            <option value="100">100 Mbps or more</option>
+            <option value="200">200 Mbps or more</option>
+            <option value="300">300 Mbps or more</option>
+          </select>
+        </div>
+        <div>
+          <label>Provider</label>
+          <div class="chiprow" id="provChips" style="margin:0"></div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:10px"><span id="planCount">12 plans</span> · <b>Best value</b> means the cheapest per Mbps. <b>Best for you</b> means the cheapest plan at or above the speed your home needs.</p>
+    </div>
+    <div class="grid3" id="planGrid" style="margin-top:16px"></div>
+  </section>
+
+  <!-- HOME MAP -->
+  <section id="map">
+    <div class="secnum">03 · Home map</div>
+    <h2>Where does your Wi-Fi actually reach?</h2>
+    <p class="lede">Tap a room. Wi-Fi is radio — walls, water and metal eat it, and the router's spot matters more than its price.</p>
+    <div class="mapwrap">
+      <div class="card pad">
+        <svg class="floorplan" viewBox="0 0 520 360" role="img" aria-label="Floor plan of a home with four rooms">
+          <rect x="8" y="8" width="504" height="344" rx="10" fill="#f3e8d5" stroke="#d8c9ae" stroke-width="2"/>
+          <g class="room" data-room="living" tabindex="0" role="button" aria-label="Living room">
+            <rect x="18" y="18" width="250" height="180" rx="8" fill="#f6e3b4" stroke="#d8c9ae" stroke-width="2"/>
+            <text x="30" y="48" font-size="16">Living room</text>
+            <text x="30" y="72" font-size="12" fill="#8a7461">Router lives here</text>
+            <circle cx="200" cy="150" r="16" fill="#c05b2e"/><text x="200" y="156" font-size="15" fill="#fff" text-anchor="middle">R</text>
+          </g>
+          <g class="room" data-room="bedroom" tabindex="0" role="button" aria-label="Bedroom">
+            <rect x="278" y="18" width="224" height="180" rx="8" fill="#efe3cf" stroke="#d8c9ae" stroke-width="2"/>
+            <text x="290" y="48" font-size="16">Bedroom</text>
+            <text x="290" y="72" font-size="12" fill="#8a7461">One wall away</text>
+            <rect x="330" y="120" width="110" height="56" rx="8" fill="#d8c9ae"/>
+          </g>
+          <g class="room" data-room="study" tabindex="0" role="button" aria-label="Study corner">
+            <rect x="18" y="208" width="250" height="134" rx="8" fill="#efe3cf" stroke="#d8c9ae" stroke-width="2"/>
