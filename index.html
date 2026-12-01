@@ -522,3 +522,62 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
     <p class="lede">Plain words, no jargon. Tap any guide to read it.</p>
     <div id="guideList"></div>
     <div class="grid3" style="margin-top:18px">
+      <div class="card guide"><div class="kicker">Speed test</div><h3>Test it right, or don't trust it</h3><p>Test on a cable if you can, one device at a time, close to the router. Wi-Fi will always read lower than the plan — walls and neighbours cost you 20–40%. Test three times, morning and evening, and believe the middle number.</p></div>
+      <div class="card guide"><div class="kicker">Router age</div><h3>An old router caps a fast plan</h3><p>A single-band router from 2018 cannot deliver 100 Mbps over Wi-Fi. If your plan is 100 Mbps or more, the router should say Wi-Fi 5 or Wi-Fi 6 on the box. Providers usually include a new one — ask.</p></div>
+      <div class="card guide"><div class="kicker">Fine print</div><h3>"Unlimited" has a limit</h3><p>Most unlimited plans slow you down after 3,300 GB in a month. That is a lot — the average home in this app uses about 550 GB — but a house that downloads games all day can hit it. Check the fair-use line before signing.</p></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings">
+    <div class="secnum">08 · Settings</div>
+    <h2>Your data stays on your device</h2>
+    <p class="lede">Everything NetKit remembers lives in this browser only. No account, no server, nothing leaves the phone or laptop.</p>
+    <div class="card pad" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn small" id="copySummary" type="button">Copy my internet summary</button>
+      <button class="btn small ghost" id="resetAll" type="button">Erase everything (two taps)</button>
+      <span class="small muted" id="settingsNote">Prices in this app are indicative, checked 30 Nov 2026. Providers change plans often — confirm before paying.</span>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>NetKit — built for Indian homes on fibre. Prices indicative, checked 30 Nov 2026. Not affiliated with any ISP.</p>
+    <p style="margin-top:4px">Made with care in Bengaluru · Works offline once loaded</p>
+  </div>
+</footer>
+
+<div class="modal" id="roomModal" role="dialog" aria-modal="true" aria-label="Router placement">
+  <div class="sheet">
+    <h3 style="font-size:1.4rem">Where should the router live?</h3>
+    <p style="color:var(--ink2);margin-top:8px">The best spot is the middle of the home, out in the open, about chest-high — on a shelf, not on the floor and not inside a TV cabinet. Wi-Fi spreads out and slightly downwards, like light from a lamp.</p>
+    <ul style="margin:12px 0 0 18px;color:var(--ink2);line-height:1.9">
+      <li>Central beats corner — every wall between you and the router costs speed.</li>
+      <li>High beats low — waist height or above, never on the floor behind the sofa.</li>
+      <li>Open beats hidden — cupboards, metal racks and fish tanks block the signal.</li>
+      <li>Away from the kitchen — microwaves and fridges are Wi-Fi's worst neighbours.</li>
+      <li>If one room is still dead, a cable to that room beats any extender.</li>
+    </ul>
+    <div style="margin-top:18px;text-align:right"><button class="btn small" id="roomModalClose" type="button">Got it</button></div>
+  </div>
+</div>
+
+<div id="coach" role="dialog" aria-label="Tour">
+  <div class="sheet">
+    <div class="tiny" style="font-weight:800;letter-spacing:.12em;color:var(--bronze)" id="coachKicker">STEP 1 OF 3</div>
+    <h3 id="coachTitle">First, find your speed</h3>
+    <p id="coachText">Move the sliders to match your house — people, 4K streams, video calls, gamers. NetKit adds up what everything needs at the same moment, then tells you which plan tier to buy.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn ghost small" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn small" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
