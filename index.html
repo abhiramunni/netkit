@@ -581,3 +581,23 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:.86rem;text-align:center}
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)};
+var KEY='netkit-v1';
+var TIERS=[30,40,50,100,150,200,300,500,1000];
+var PLANS=[
+ {id:'jio30', prov:'JioFiber', name:'JioFiber 30 Mbps', speed:30, cost:471, label:'₹399 + GST · about ₹471 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Router included · free voice calls'},
+ {id:'jio100', prov:'JioFiber', name:'JioFiber 100 Mbps', speed:100, cost:825, label:'₹699 + GST · about ₹825 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Router included · free voice calls'},
+ {id:'jio300', prov:'JioFiber', name:'JioFiber 300 Mbps', speed:300, cost:1769, label:'₹1,499 + GST · about ₹1,769 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'OTT bundle · router included'},
+ {id:'jio1g', prov:'JioFiber', name:'JioFiber 1 Gbps', speed:1000, cost:4719, label:'₹3,999 + GST · about ₹4,719 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Full OTT bundle · 1,000+ TV channels'},
+ {id:'air40', prov:'Airtel', name:'Airtel Xstream 40 Mbps', speed:40, cost:589, label:'₹499 + GST · about ₹589 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Airtel Thanks benefits'},
+ {id:'air100', prov:'Airtel', name:'Airtel Xstream 100 Mbps', speed:100, cost:943, label:'₹799 + GST · about ₹943 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Xstream Play · free voice calls'},
+ {id:'air200', prov:'Airtel', name:'Airtel Xstream 200 Mbps', speed:200, cost:1179, label:'₹999 + GST · about ₹1,179 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'OTT options · Xstream box'},
+ {id:'air300', prov:'Airtel', name:'Airtel Xstream 300 Mbps', speed:300, cost:1769, label:'₹1,499 + GST · about ₹1,769 / mo', data:'Unlimited · 3,300 GB fair-use', perk:'Full OTT suite · priority support'},
+ {id:'bsnl100', prov:'BSNL', name:'BSNL Bharat Fibre 100 Mbps', speed:100, cost:943, label:'₹799 + GST · about ₹943 / mo', data:'3,300 GB at full speed', perk:'Free voice calls · widest reach'},
+ {id:'exc100', prov:'Excitel', name:'Excitel 100 Mbps', speed:100, cost:499, label:'₹499 / mo', data:'Truly unlimited', perk:'No OTT bundle — just fast internet'},
+ {id:'tata50', prov:'Tata Play Fiber', name:'Tata Play Fiber 50 Mbps', speed:50, cost:649, label:'₹649 / mo incl. GST (12-mo plan)', data:'Unlimited', perk:'Good starter fibre · DTH add-ons'},
+ {id:'tata1g', prov:'Tata Play Fiber', name:'Tata Play Fiber 1 Gbps', speed:1000, cost:4248, label:'₹4,248 / mo incl. GST (12-mo plan)', data:'Unlimited', perk:'Prime Video, ZEE5, JioHotstar + more'}
+];
+var ROOMS={
+ living:{title:'The router\u2019s home turf',tip:'Keep the router here \u2014 central, chest-high, out in the open, away from the TV\u2019s metal back and the fish tank. This is the one room where you should get the full speed you pay for.',bars:4,sig:'Full speed \u2014 100% of your plan',fix:'If even this room is slow, the problem is the line or the plan \u2014 run the outage check below.'},
+ bedroom:{title:'One wall away',tip:'One wall away from the router. On 5 GHz you will see roughly 70\u201380% of your plan speed; if video stutters here, switch that device to the 2.4 GHz network \u2014 slower on paper, steadier through walls.',bars:3,sig:'Good \u2014 about 70\u201380% of your plan',fix:'A mesh node in the hallway fixes this room properly; an extender usually just moves the problem.'},
+ study:{title:'Where the calls happen',tip:'Video calls live here, so this room cares about upload, not download. A cable from the router to the laptop beats any Wi-Fi fix \u2014 if you can run one, do it before buying anything.',bars:3,sig:'Good for calls \u2014 plug in a cable if you can',fix:'If calls freeze, test your upload speed \u2014 fibre is usually equal up and down, but an old plan may not be.'},
