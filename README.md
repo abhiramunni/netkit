@@ -29,3 +29,5 @@ Warm editorial palette (ivory paper, espresso ink, bronze, amber, terracotta), F
 ## QA
 
 64/64 headless jsdom assertions pass, node --check clean, zero uncaught JS errors, no pictographic emoji. Two real bugs found and fixed pre-publish: the plan grid's default speed filter hid 3 of the 12 plans, and the per-Mbps figure was rounded to whole rupees by the currency formatter.
+
+Verified live 1 Dec 2026: intro, hero, speed finder (55 Mbps → 100 Mbps tier), 12 plans, home map, usage estimator, My plan tracker and outage help all render; both photos display.
